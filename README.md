@@ -156,6 +156,7 @@ addFilterBefore(...) puts our JWT guard in the chain before Spring's default log
 
 **7. Services (the business logic)
 **
+
 **UserService**
 
 register checks that the passwords match, lowercases the email, rejects a duplicate email or phone (409), builds the user with the hashed password, saves it, and returns a UserResponse.
