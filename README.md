@@ -72,7 +72,7 @@ reportedAt is the date and time, set once by the service.
 @Enumerated(EnumType.STRING) saves enums as readable text such as HIGH, not as numbers.
 @ManyToOne owner links each incident to the user who created it. Many incidents can belong to one user, and the table gets a user_id column. This link makes "see only your own incidents" possible.
 
-ReporterType, Priority, IncidentStatus are enums, fixed lists of allowed values (ENTERPRISE/GOVERNMENT, HIGH/MEDIUM/LOW, OPEN/IN_PROGRESS/CLOSED). Anything else, like "URGENT", is rejected automatically. That is how we get the dropdown behaviour from the assignment.
+ReporterType, Priority, IncidentStatus are enums, fixed lists of allowed values (ENTERPRISE/GOVERNMENT, HIGH/MEDIUM/LOW, OPEN/IN_PROGRESS/ON_HOLD/CLOSED). Anything else, like "URGENT", is rejected automatically. That is how we get the dropdown behaviour from the assignment.
 
 3. Repositories (talking to the database)
 
