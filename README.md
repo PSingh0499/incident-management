@@ -34,7 +34,7 @@ Register, then log in to get a JWT. Send it on protected requests as `Authorizat
 - Incident ID format: `RMG` + random 5-digit number + current year (e.g. `RMG345712026`), checked for uniqueness, with a unique DB constraint as a safety net.
 - A user can only view and edit their own incidents. Another user's incident returns 404.
 - Incidents with status CLOSED cannot be edited (403).
-- Priority: HIGH, MEDIUM, LOW. Status: OPEN, IN_PROGRESS, CLOSED.
+- Priority: HIGH, MEDIUM, LOW. Status: OPEN, IN_PROGRESS, ON_HOLD, CLOSED.
 - Reporter type: ENTERPRISE or GOVERNMENT.
 - Passwords are hashed with BCrypt and must contain upper and lower case letters, a number and a special symbol.
 
