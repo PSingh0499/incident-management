@@ -1,4 +1,4 @@
-package com.rmg.incident_management.dto;
+package com.rmg.incident_management.dto.user;
 
 import jakarta.validation.constraints.NotBlank;
 

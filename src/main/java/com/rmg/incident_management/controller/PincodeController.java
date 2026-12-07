@@ -1,6 +1,6 @@
 package com.rmg.incident_management.controller;
 
-import com.rmg.incident_management.dto.PincodeResponse;
+import com.rmg.incident_management.dto.user.PincodeResponse;
 import com.rmg.incident_management.service.PincodeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;

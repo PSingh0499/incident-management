@@ -1,7 +1,7 @@
 package com.rmg.incident_management.controller;
 
 import com.rmg.incident_management.config.JwtService;
-import com.rmg.incident_management.dto.*;
+import com.rmg.incident_management.dto.user.*;
 import com.rmg.incident_management.entity.User;
 import com.rmg.incident_management.service.UserService;
 import jakarta.validation.Valid;

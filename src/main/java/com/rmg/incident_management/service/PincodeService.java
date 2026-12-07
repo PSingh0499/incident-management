@@ -1,6 +1,6 @@
 package com.rmg.incident_management.service;
 
-import com.rmg.incident_management.dto.PincodeResponse;
+import com.rmg.incident_management.dto.user.PincodeResponse;
 import com.rmg.incident_management.exception.ResourceNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.ParameterizedTypeReference;

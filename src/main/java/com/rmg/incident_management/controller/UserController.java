@@ -1,6 +1,6 @@
 package com.rmg.incident_management.controller;
 
-import com.rmg.incident_management.dto.UserResponse;
+import com.rmg.incident_management.dto.user.UserResponse;
 import com.rmg.incident_management.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;

@@ -1,6 +1,9 @@
 package com.rmg.incident_management.controller;
 
-import com.rmg.incident_management.dto.*;
+import com.rmg.incident_management.dto.incident.CreateIncidentRequest;
+import com.rmg.incident_management.dto.incident.IncidentResponse;
+import com.rmg.incident_management.dto.incident.ReporterDetailsResponse;
+import com.rmg.incident_management.dto.incident.UpdateIncidentRequest;
 import com.rmg.incident_management.service.IncidentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

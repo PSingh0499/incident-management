@@ -1,3 +1,4 @@
+
 package com.rmg.incident_management.config;
 
 import io.jsonwebtoken.JwtException;
@@ -22,17 +23,23 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
-                                    FilterChain chain) throws ServletException, IOException {
+            FilterChain chain) throws ServletException, IOException {
         String header = request.getHeader("Authorization");
-        if (header != null && header.startsWith("Bearer ")) {
+        if (header != null && header.regionMatches(true, 0, "Bearer ", 0, 7)) {
+            String token = header.substring(7).trim();
+
             try {
-                String email = jwtService.extractEmail(header.substring(7));
-                if (SecurityContextHolder.getContext().getAuthentication() == null) {
-                    SecurityContextHolder.getContext().setAuthentication(
-                            new UsernamePasswordAuthenticationToken(email, null, Collections.emptyList()));
+                String email = jwtService.extractEmail(token);
+
+                var context = SecurityContextHolder.getContext();
+                if (context.getAuthentication() == null) {
+                    UsernamePasswordAuthenticationToken authentication =
+                            new UsernamePasswordAuthenticationToken(email, null, Collections.emptyList());
+                    context.setAuthentication(authentication);
                 }
-            } catch (JwtException | IllegalArgumentException ignored) {
-                // invalid or expired token: request stays unauthenticated and gets 401
+            } catch (JwtException | IllegalArgumentException ex) {
+                // Invalid token remains unauthenticated.
+                // Protected endpoints will be rejected by Spring Security.
             }
         }
         chain.doFilter(request, response);

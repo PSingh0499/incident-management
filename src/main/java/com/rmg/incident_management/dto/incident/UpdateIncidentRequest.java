@@ -1,4 +1,4 @@
-package com.rmg.incident_management.dto;
+package com.rmg.incident_management.dto.incident;
 
 import com.rmg.incident_management.entity.IncidentStatus;
 import com.rmg.incident_management.entity.Priority;
