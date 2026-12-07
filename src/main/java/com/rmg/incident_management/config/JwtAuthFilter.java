@@ -1,12 +1,14 @@
 
 package com.rmg.incident_management.config;
 
+import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
@@ -15,6 +17,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.util.Collections;
 
+@Slf4j
 @Component
 @RequiredArgsConstructor
 public class JwtAuthFilter extends OncePerRequestFilter {
@@ -37,9 +40,13 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                             new UsernamePasswordAuthenticationToken(email, null, Collections.emptyList());
                     context.setAuthentication(authentication);
                 }
+            } catch (ExpiredJwtException ex) {
+                SecurityContextHolder.clearContext();
+                log.debug("Rejected expired JWT for {} {}", request.getMethod(), request.getRequestURI());
             } catch (JwtException | IllegalArgumentException ex) {
-                // Invalid token remains unauthenticated.
-                // Protected endpoints will be rejected by Spring Security.
+                SecurityContextHolder.clearContext();
+                log.warn("Rejected invalid JWT for {} {}: {}",
+                        request.getMethod(), request.getRequestURI(), ex.getClass().getSimpleName());
             }
         }
         chain.doFilter(request, response);
