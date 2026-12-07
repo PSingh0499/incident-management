@@ -15,8 +15,8 @@ public class EmailService {
 
         SimpleMailMessage message = new SimpleMailMessage();
 
+//        message.setFrom("IncidentManagementTeam@gmail.com");
         message.setTo(to);
-        message.setSubject("Password Reset Request");
         message.setSubject("Password Reset Request - Incident Management");
 
         message.setText(

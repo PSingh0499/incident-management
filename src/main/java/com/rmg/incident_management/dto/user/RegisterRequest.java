@@ -20,7 +20,7 @@ public record RegisterRequest(
         @NotBlank(message = "Password is required")
 //        @Pattern(regexp = "^(?=.[a-z])(?=.[A-Z])(?=.*\\d).{8,}$",
 //                message = "Password must be 8+ characters with an uppercase letter, a lowercase letter and a number")
-        @Size(min = 8, message = "at least 8 characters")
+        @Size(min = 8, max = 72, message = "Password must be between 8 and 72 characters")
         @Pattern(regexp = "^\\S+$", message = "no spaces allowed")
         @Pattern(regexp = "^(?=.*[a-z]).+$", message = "one lowercase letter")
         @Pattern(regexp = "^(?=.*[A-Z]).+$", message = "one uppercase letter")

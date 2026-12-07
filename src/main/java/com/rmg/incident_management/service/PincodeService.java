@@ -71,14 +71,23 @@ public class PincodeService {
             throw new IllegalStateException("Pincode service is unavailable, try again later");
         }
 
-        if (body == null || body.isEmpty() || !"Success".equals(body.get(0).get("Status"))) {
+        if (body == null || body.isEmpty() || body.get(0) == null ||
+                !"Success".equals(body.get(0).get("Status"))) {
             throw new ResourceNotFoundException("No location found for this pincode");
         }
+
         List<Map<String, Object>> offices = (List<Map<String, Object>>) body.get(0).get("PostOffice");
+
         if (offices == null || offices.isEmpty()) {
             throw new ResourceNotFoundException("No location found for this pincode");
         }
+
         Map<String, Object> first = offices.get(0);
+
+        if (first == null) {
+            throw new ResourceNotFoundException("No location found for this pincode");
+        }
+
         return new PincodeResponse(pin, (String) first.get("District"),
                 (String) first.get("State"), (String) first.get("Country"));
     }

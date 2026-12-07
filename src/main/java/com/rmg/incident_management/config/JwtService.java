@@ -19,6 +19,11 @@ public class JwtService {
                       @Value("${jwt.expiration-ms}") long expirationMs) {
         this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
         this.expirationMs = expirationMs;
+        if (expirationMs <= 0) {
+            throw new IllegalArgumentException(
+                    "JWT expiration must be greater than zero"
+            );
+        }
     }
 
     public String generateToken(String email) {

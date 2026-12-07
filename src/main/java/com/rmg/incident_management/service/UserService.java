@@ -36,19 +36,20 @@ public class UserService {
         if (userRepository.existsByEmail(email)) {
             throw new DuplicateResourceException("Email is already registered");
         }
-        if (userRepository.existsByPhone(req.phone())) {
+        String phone = req.phone().trim();
+        if (userRepository.existsByPhone(phone)) {
             throw new DuplicateResourceException("Phone number is already registered");
         }
 
         User user = User.builder()
                 .name(req.name().trim())
                 .email(email)
-                .phone(req.phone())
-                .address(req.address())
-                .pincode(req.pincode())
-                .city(req.city())
-                .state(req.state())
-                .country(req.country())
+                .phone(phone)
+                .address(req.address().trim())
+                .pincode(req.pincode().trim())
+                .city(req.city().trim())
+                .state(req.state() == null ? null : req.state().trim())
+                .country(req.country().trim())
                 .password(passwordEncoder.encode(req.password()))
                 .build();
 

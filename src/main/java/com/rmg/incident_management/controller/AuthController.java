@@ -26,10 +26,19 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest request) {
+    public ResponseEntity<LoginResponse> login(
+            @Valid @RequestBody LoginRequest request) {
+
         User user = userService.login(request.email(), request.password());
         String token = jwtService.generateToken(user.getEmail());
-        return ResponseEntity.ok(new LoginResponse(token, "Bearer", userService.toResponse(user)));
+
+        LoginResponse response = new LoginResponse(
+                token,
+                "Bearer",
+                userService.toResponse(user)
+        );
+
+        return ResponseEntity.ok(response);
     }
 
     @PostMapping("/forgot-password")

@@ -6,7 +6,7 @@ public record ResetPasswordRequest(
         @NotBlank(message = "Token is required") String token,
 
         @NotBlank(message = "Password is required")
-        @Size(min = 8, message = "at least 8 characters")
+        @Size(min = 8, max = 72, message = "Password must be between 8 and 72 characters")
         @Pattern(regexp = "^\\S+$", message = "no spaces allowed")
         @Pattern(regexp = "^(?=.*[a-z]).+$", message = "one lowercase letter")
         @Pattern(regexp = "^(?=.*[A-Z]).+$", message = "one uppercase letter")

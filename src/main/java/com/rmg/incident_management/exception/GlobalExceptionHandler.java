@@ -20,8 +20,14 @@ public class GlobalExceptionHandler {
 
         ex.getBindingResult().getFieldErrors()
                 .forEach(e -> {
-                    assert e.getDefaultMessage() != null;
-                    errors.merge(e.getField(), e.getDefaultMessage(), (a, b) -> a + "; " + b);
+                    String message = e.getDefaultMessage() != null
+                            ? e.getDefaultMessage()
+                            : "Invalid value";
+                    errors.merge(
+                            e.getField(),
+                            message,
+                            (existingMessage, newMessage) -> existingMessage + "; " + newMessage
+                    );
                 });
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("message", "Validation failed");

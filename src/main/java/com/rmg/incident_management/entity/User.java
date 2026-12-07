@@ -40,8 +40,9 @@ public class User {
     private String country;
 
     @Column(nullable = false)
-    private String password;   // stored as a BCrypt hash, never plain text
+    private String password;   // stored as a BCrypt hash
 
+    @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
     private String resetToken;
