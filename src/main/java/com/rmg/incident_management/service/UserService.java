@@ -25,7 +25,7 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    //private final EmailService emailService; //implementation required
+    private final EmailService emailService;
 
     @Transactional
     public UserResponse register(RegisterRequest req) {
@@ -88,7 +88,7 @@ public class UserService {
     public void createResetToken(String email) {
         userRepository.findByEmail(email.trim().toLowerCase()).ifPresent(user -> {
             String token = UUID.randomUUID().toString();
-//            emailService.sendResetEmail(user.getEmail(), token);
+            emailService.sendResetEmail(user.getEmail(), token);
             user.setResetToken(token);
             user.setResetTokenExpiry(LocalDateTime.now().plusMinutes(5));
             userRepository.save(user);
