@@ -11,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -38,9 +39,19 @@ public class IncidentController {
     }
 
     @GetMapping("/reporter-details")
-    public ReporterDetailsResponse reporterDetails(Authentication auth,
-                                                   @RequestParam(required = false) String email,
-                                                   @RequestParam(required = false) String phone) {
+    public ReporterDetailsResponse reporterDetails(
+            Authentication auth,
+            @RequestParam(required = false) String email,
+            @RequestParam(required = false) String phone) {
+
+        if ((email == null || email.isBlank()) &&
+                (phone == null || phone.isBlank())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Please provide either email or phone"
+            );
+        }
+
         return incidentService.findPreviousReporter(auth.getName(), email, phone);
     }
 

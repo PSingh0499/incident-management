@@ -39,7 +39,6 @@ public class IncidentService {
                 .personAddress(req.personAddress())
                 .details(req.details().trim())
                 .priority(req.priority())
-                .status(IncidentStatus.OPEN)
                 .reportedAt(LocalDateTime.now())
                 .owner(owner)
                 .build();
@@ -73,7 +72,7 @@ public class IncidentService {
         incident.setDetails(req.details().trim());
         incident.setPriority(req.priority());
         incident.setStatus(req.status());
-        return toResponse(incidentRepository.save(incident));
+        return toResponse(incident);
     }
 
     /** Auto-fill: latest reporter details this user entered for the given email or phone. */
@@ -101,7 +100,7 @@ public class IncidentService {
     // ---- helpers ----
 
     private User getUser(String email) {
-        return userRepository.findByEmail(email)
+        return userRepository.findByEmail(email.trim().toLowerCase())
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
     }
 

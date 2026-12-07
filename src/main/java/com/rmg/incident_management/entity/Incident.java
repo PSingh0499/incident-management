@@ -36,9 +36,10 @@ public class Incident {
     @Column(nullable = false)
     private Priority priority;
 
+    @Builder.Default
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private IncidentStatus status;
+    private IncidentStatus status = IncidentStatus.OPEN;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", nullable = false)
