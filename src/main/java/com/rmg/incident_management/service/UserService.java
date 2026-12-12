@@ -14,8 +14,8 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.security.SecureRandom;
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 @Slf4j
 @Service
@@ -26,6 +26,8 @@ public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final EmailService emailService;
+
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
     @Transactional
     public UserResponse register(RegisterRequest req) {
@@ -88,15 +90,14 @@ public class UserService {
     @Transactional
     public void createResetToken(String email) {
         userRepository.findByEmail(email.trim().toLowerCase()).ifPresent(user -> {
-            String token = UUID.randomUUID().toString();
-            emailService.sendResetEmail(user.getEmail(), token);
+            String token = String.format(
+                    "%06d",
+                    SECURE_RANDOM.nextInt(1_000_000)
+            );            emailService.sendResetEmail(user.getEmail(), token);
             user.setResetToken(token);
             user.setResetTokenExpiry(LocalDateTime.now().plusMinutes(5));
             userRepository.save(user);
-            // Demo only:  log.info("PASSWORD RESET TOKEN for {}: {}", user.getEmail(), token);
         });
-        // no error if the email doesn't exist, so nobody can discover which emails are registered
-        //implemenation required for email that doesn't exist
     }
 
     @Transactional
